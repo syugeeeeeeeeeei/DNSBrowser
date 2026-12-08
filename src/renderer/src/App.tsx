@@ -152,8 +152,9 @@ function App(): React.JSX.Element {
               </DialogTitle>
               <DialogDescription>
                 {updateInfo.status === 'available' &&
-                  `バージョン ${updateInfo.version} が利用可能です。ダウンロードして更新しますか？`}
-            {updateInfo.status === 'downloading' && 'アップデートをダウンロード中です。完了すると再起動できます。'}
+                  `バージョン ${updateInfo.version} をバックグラウンドでダウンロード中です。`}
+                {updateInfo.status === 'downloading' &&
+                  'アップデートをダウンロード中です。完了すると再起動できます。'}
                 {updateInfo.status === 'downloaded' &&
                   `バージョン ${updateInfo.version} のダウンロードが完了しました。アプリケーションを再起動してインストールしますか？`}
               </DialogDescription>
