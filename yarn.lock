@@ -454,20 +454,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@electron-forge/maker-rpm@npm:^8.0.1":
-  version: 8.0.1
-  resolution: "@electron-forge/maker-rpm@npm:8.0.1"
-  dependencies:
-    "@electron-forge/maker-base": "npm:8.0.1"
-    "@electron-forge/shared-types": "npm:8.0.1"
-    electron-installer-redhat: "npm:^4.0.0"
-  dependenciesMeta:
-    electron-installer-redhat:
-      optional: true
-  checksum: 10c0/bab2d598bafdfee2605fa9abab8f5b164661af3bd3c16f70fa7147ca788b6a4e2ad7a9fbb46343cb86c832841d6bb3e92de14f57862ee806061896147d2a206d
-  languageName: node
-  linkType: hard
-
 "@electron-forge/maker-squirrel@npm:^8.0.1":
   version: 8.0.1
   resolution: "@electron-forge/maker-squirrel@npm:8.0.1"
@@ -3048,7 +3034,6 @@ __metadata:
   dependencies:
     "@electron-forge/cli": "npm:^8.0.1"
     "@electron-forge/maker-deb": "npm:^8.0.1"
-    "@electron-forge/maker-rpm": "npm:^8.0.1"
     "@electron-forge/maker-squirrel": "npm:^8.0.1"
     "@electron-forge/maker-zip": "npm:^8.0.1"
     "@electron-toolkit/preload": "npm:^3.0.2"
@@ -3184,22 +3169,6 @@ __metadata:
     yargs: "npm:^18.0.0"
   bin:
     electron-installer-debian: src/cli.js
-  conditions: (os=darwin | os=linux)
-  languageName: node
-  linkType: hard
-
-"electron-installer-redhat@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "electron-installer-redhat@npm:4.0.0"
-  dependencies:
-    "@malept/cross-spawn-promise": "npm:^2.0.0"
-    debug: "npm:^4.1.1"
-    electron-installer-common: "npm:^0.10.3"
-    which: "npm:^5.0.0"
-    word-wrap: "npm:^1.2.4"
-    yargs: "npm:^18.0.0"
-  bin:
-    electron-installer-redhat: src/cli.js
   conditions: (os=darwin | os=linux)
   languageName: node
   linkType: hard
