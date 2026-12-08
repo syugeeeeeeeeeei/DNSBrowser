@@ -8,7 +8,6 @@ const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
     appBundleId: 'com.dnsbrowser.app',
-    executableName: 'DNSConnector',
     icon: './resources/icon',
     ignore: [/^\/\.github/, /^\/mise\.toml/, /^\/yarn\.lock/]
   },
