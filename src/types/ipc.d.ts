@@ -15,6 +15,5 @@ export interface IpcApi {
   onUpdateDownloaded: (callback: (version: string) => void) => () => void
   onUpdateError: (callback: (message: string) => void) => () => void
   quitAndInstall: () => void
-  downloadUpdate: () => void
   onUpdateDownloading: (callback: (progress: { percent: number }) => void) => () => void
 }

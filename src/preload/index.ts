@@ -39,7 +39,6 @@ const api: IpcApi = {
     }
   },
   quitAndInstall: () => ipcRenderer.send('quit-and-install'),
-  downloadUpdate: () => ipcRenderer.send('download-update'),
   onUpdateDownloading: (callback) => {
     // ★ 追加
     const listener = (_event, progress: { percent: number }): void => callback(progress)

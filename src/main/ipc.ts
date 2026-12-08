@@ -1,7 +1,7 @@
 import { BrowserWindow, ipcMain, session } from 'electron'
-import { autoUpdater } from 'electron-updater'
 import type { DnsConfig } from '../types/ipc'
 import { updateProxyDns } from './proxy'
+import { quitAndInstall } from './updater'
 import { store } from './store'
 
 export function registerIpcHandlers(mainWindow: BrowserWindow): void {
@@ -38,10 +38,7 @@ export function registerIpcHandlers(mainWindow: BrowserWindow): void {
 
   // ★ 追加: アップデート関連のIPCハンドラ
   ipcMain.on('quit-and-install', () => {
-    autoUpdater.quitAndInstall()
+    quitAndInstall()
   })
 
-  ipcMain.on('download-update', () => {
-    autoUpdater.downloadUpdate()
-  })
 }

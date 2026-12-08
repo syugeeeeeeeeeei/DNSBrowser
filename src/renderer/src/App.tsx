@@ -14,7 +14,6 @@ import {
   DialogHeader,
   DialogTitle
 } from './components/ui/dialog'
-import { Progress } from './components/ui/progress'
 import { WebView } from './components/WebView'
 import { WelcomeSplash } from './components/WelcomeSplash'
 import { useDns } from './hooks/useDns'
@@ -100,11 +99,6 @@ function App(): React.JSX.Element {
     }
   }, [])
 
-  const handleDownloadUpdate = (): void => {
-    window.api.downloadUpdate()
-    setUpdateInfo((prev) => ({ ...prev, status: 'downloading', percent: 0 }))
-  }
-
   const handleQuitAndInstall = (): void => {
     window.api.quitAndInstall()
   }
@@ -159,20 +153,14 @@ function App(): React.JSX.Element {
               <DialogDescription>
                 {updateInfo.status === 'available' &&
                   `バージョン ${updateInfo.version} が利用可能です。ダウンロードして更新しますか？`}
-                {updateInfo.status === 'downloading' &&
-                  `ダウンロード中: ${updateInfo.percent !== undefined ? updateInfo.percent.toFixed(2) : '0.00'}%`}
+            {updateInfo.status === 'downloading' && 'アップデートをダウンロード中です。完了すると再起動できます。'}
                 {updateInfo.status === 'downloaded' &&
                   `バージョン ${updateInfo.version} のダウンロードが完了しました。アプリケーションを再起動してインストールしますか？`}
               </DialogDescription>
             </DialogHeader>
-            {updateInfo.status === 'downloading' && updateInfo.percent !== undefined && (
-              <div className="py-4">
-                <Progress value={updateInfo.percent} className="w-full" />
-              </div>
-            )}
             <DialogFooter>
               {updateInfo.status === 'available' && (
-                <Button onClick={handleDownloadUpdate}>ダウンロード</Button>
+                <Button onClick={() => setIsUpdateDialogVisible(false)}>閉じる</Button>
               )}
               {updateInfo.status === 'downloaded' && (
                 <Button onClick={handleQuitAndInstall}>今すぐインストールして再起動</Button>
