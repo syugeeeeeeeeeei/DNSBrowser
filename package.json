@@ -2,7 +2,7 @@
   "name": "dnsbrowser",
   "version": "1.4.0",
   "description": "An Electron application with React and TypeScript",
-  "main": "./out/main/index.js",
+  "main": "./app-build/main/index.js",
   "author": "syugeeeeeeeeeei",
   "repository": {
     "type": "git",

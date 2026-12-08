@@ -5,12 +5,21 @@ import { resolve } from 'path'
 
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()]
+    plugins: [externalizeDepsPlugin()],
+    build: {
+      outDir: 'app-build/main'
+    }
   },
   preload: {
-    plugins: [externalizeDepsPlugin()]
+    plugins: [externalizeDepsPlugin()],
+    build: {
+      outDir: 'app-build/preload'
+    }
   },
   renderer: {
+    build: {
+      outDir: 'app-build/renderer'
+    },
     publicDir: 'public',
     resolve: {
       alias: {
